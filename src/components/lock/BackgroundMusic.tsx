@@ -13,7 +13,7 @@ interface MusicContextValue {
   playing: boolean
   muted: boolean
   ready: boolean
-  /** Call after a user gesture (opening the letter) to start playback */
+  /** Call after correct password (submit is a user gesture) to start playback */
   start: () => void
   toggleMute: () => void
 }

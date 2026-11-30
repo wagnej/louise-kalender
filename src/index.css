@@ -1762,6 +1762,19 @@ a:focus-visible {
   text-align: center;
   color: var(--paper-ink);
   overflow: auto;
+  /* Promote to own layer so open animation stays smooth */
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Jump above flap/seal immediately when the envelope is opened */
+.letter-sheet--front {
+  z-index: 12;
+}
+
+.envelope--open .wax-seal {
+  z-index: 0;
+  pointer-events: none;
 }
 
 .envelope:not(.envelope--open) .letter-sheet {

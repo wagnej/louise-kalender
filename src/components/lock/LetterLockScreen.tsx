@@ -17,8 +17,6 @@ export function LetterLockScreen({ onUnlocked }: Props) {
   function openLetter() {
     if (opened) return
     setOpened(true)
-    // Browsers only allow audio after a user gesture — opening the letter counts
-    start()
   }
 
   function handleSubmit(e: FormEvent) {
@@ -37,6 +35,8 @@ export function LetterLockScreen({ onUnlocked }: Props) {
     }
 
     setError('')
+    // Start music only after the correct password (submit is a user gesture)
+    start()
     setExiting(true)
   }
 
@@ -92,9 +92,9 @@ export function LetterLockScreen({ onUnlocked }: Props) {
                 />
               </div>
 
-              {/* Letter sheet slides up as flap opens */}
+              {/* Letter sheet slides up as flap opens — frontmost when open */}
               <motion.div
-                className="letter-sheet"
+                className={`letter-sheet${opened ? ' letter-sheet--front' : ''}`}
                 initial={false}
                 animate={
                   opened
@@ -102,8 +102,8 @@ export function LetterLockScreen({ onUnlocked }: Props) {
                     : { y: 72, opacity: 0 }
                 }
                 transition={{
-                  duration: 0.85,
-                  delay: opened ? 0.2 : 0,
+                  duration: 0.7,
+                  delay: opened ? 0.05 : 0,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onClick={(e) => e.stopPropagation()}

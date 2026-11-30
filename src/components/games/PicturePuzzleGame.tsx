@@ -80,14 +80,22 @@ export function PicturePuzzleGame({ config, onComplete }: Props) {
     <div>
       <div
         className="puzzle-board"
-        style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}
+        style={{
+          gridTemplateColumns: `repeat(${size}, 1fr)`,
+          aspectRatio: config.aspectRatio ?? '1',
+        }}
       >
         {tiles.map((piece, index) => {
           const isEmpty = piece === size * size - 1
           const row = Math.floor(piece / size)
           const col = piece % size
-          const bgSize = `${size * 100}%`
-          const bgPos = `${(col / (size - 1)) * 100}% ${(row / (size - 1)) * 100}%`
+          // Both axes must be set — a single % makes height "auto" and
+          // non-square photos look duplicated / repeated across tiles.
+          const bgSize = `${size * 100}% ${size * 100}%`
+          const bgPos =
+            size === 1
+              ? '0% 0%'
+              : `${(col / (size - 1)) * 100}% ${(row / (size - 1)) * 100}%`
 
           return (
             <button
@@ -95,7 +103,7 @@ export function PicturePuzzleGame({ config, onComplete }: Props) {
               type="button"
               className={`puzzle-tile ${isEmpty ? 'empty' : ''}`}
               onClick={() => move(index)}
-              aria-label={isEmpty ? 'Empty space' : `Tile ${piece + 1}`}
+              aria-label={isEmpty ? 'Tomt fält' : `Bricka ${piece + 1}`}
               style={
                 isEmpty
                   ? undefined
@@ -103,6 +111,7 @@ export function PicturePuzzleGame({ config, onComplete }: Props) {
                       backgroundImage: `url(${src})`,
                       backgroundSize: bgSize,
                       backgroundPosition: bgPos,
+                      backgroundRepeat: 'no-repeat',
                     }
               }
             />
@@ -118,10 +127,10 @@ export function PicturePuzzleGame({ config, onComplete }: Props) {
             setTiles(shuffleSolvable(size))
           }}
         >
-          Shuffle again
+          Blanda igen
         </button>
       </div>
-      {done && <p className="game-feedback">Picture restored!</p>}
+      {done && <p className="game-feedback">Bilden är hel!</p>}
     </div>
   )
 }

@@ -16,6 +16,9 @@ export type GameType =
   | 'crossword'
   | 'picturePuzzle'
   | 'whenTaken'
+  | 'sudoku'
+  | 'spotDifferences'
+  | 'anagram'
 
 /** Visual style variants for each door on the calendar grid */
 export type DoorTheme =
@@ -81,6 +84,8 @@ export interface WordGuessGame {
   /** The secret word (uppercase letters A–Z, or Swedish ÅÄÖ). Length = grid width. */
   word: string
   maxAttempts?: number
+  /** Only accept real English dictionary words (for 5-letter Wordle-style days) */
+  requireEnglishWord?: boolean
 }
 
 /** Guess the phrase from emojis */
@@ -138,8 +143,21 @@ export interface PhotoGuessGame {
   image: string
   answers: string[]
   hint?: string
-  /** Starting blur in px (reduces as they guess wrong) */
+  /** Starting blur in px (reduces as they guess wrong). Ignored if startZoom is set. */
   startBlur?: number
+  /**
+   * If set (>1), starts very zoomed in instead of blurred.
+   * Wrong guesses zoom out toward 1.
+   */
+  startZoom?: number
+  /** How much zoom decreases per wrong guess (default 0.85) */
+  zoomStep?: number
+  /** CSS transform-origin for zoom, e.g. "60% 40%" (default center) */
+  zoomOrigin?: string
+  /** CSS aspect-ratio for the frame (default 1) */
+  aspectRatio?: string
+  /** Input placeholder (default: Vad syns?) */
+  inputPlaceholder?: string
 }
 
 /** Guess the song from a lyric snippet or clue */
@@ -201,6 +219,22 @@ export interface PicturePuzzleGame {
   image: string
   /** Grid size, e.g. 3 = 3×3 */
   size?: number
+  /** CSS aspect-ratio for the board, e.g. "1024 / 691" (default square) */
+  aspectRatio?: string
+}
+
+/**
+ * Classic Sudoku. Use 9 strings of 9 digits for puzzle/solution.
+ * 0 (or '.') = empty cell in the puzzle.
+ */
+export interface SudokuGame {
+  type: 'sudoku'
+  title: string
+  instructions: string
+  /** 9 rows × 9 digits; 0 = empty */
+  puzzle: string[]
+  /** Full solved board, 9 rows × 9 digits */
+  solution: string[]
 }
 
 /** Guess when & where a photo was taken (year + month + map pin) */
@@ -226,6 +260,40 @@ export interface WhenTakenGame {
   yearMax?: number
 }
 
+/** Spot the differences between two images by tapping the changed spots */
+export interface SpotDifferencesGame {
+  type: 'spotDifferences'
+  title: string
+  instructions: string
+  /** Original image in public/ */
+  imageA: string
+  /** Image with differences in public/ */
+  imageB: string
+  /**
+   * Hotspots as percent of each image (0–100).
+   * x/y = center, r = hit radius as % of image width.
+   */
+  differences: {
+    id: string
+    x: number
+    y: number
+    r?: number
+    /** Optional label revealed when found */
+    label?: string
+  }[]
+}
+
+/** Unscramble letters to form a word (tap tiles) */
+export interface AnagramGame {
+  type: 'anagram'
+  title: string
+  instructions: string
+  /** Solution word — spaces allowed (e.g. "JUL KLAPP") but usually one word */
+  word: string
+  /** Optional hint shown on request */
+  hint?: string
+}
+
 export type GameConfig =
   | WordGuessGame
   | EmojiRiddleGame
@@ -238,6 +306,9 @@ export type GameConfig =
   | CrosswordGame
   | PicturePuzzleGame
   | WhenTakenGame
+  | SudokuGame
+  | SpotDifferencesGame
+  | AnagramGame
 
 export interface DayConfig {
   day: number

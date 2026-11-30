@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { GameRenderer } from '../components/games/GameRenderer'
+import { SudokuSolutionBoard } from '../components/games/SudokuSolutionBoard'
 import { GiftReveal } from '../components/gift/GiftReveal'
 import { getDayConfig } from '../config/calendar'
 import { useProgress } from '../hooks/useProgress'
@@ -69,13 +70,21 @@ export function DayPage() {
 
       <div className="day-card">
         {showGift && gift ? (
-          <GiftReveal
-            gift={gift}
-            score={score}
-            maxScore={config.giftTiers ? 10000 : undefined}
-            levelLabel={gift.levelLabel}
-            tiers={giftTiersAscending(config)}
-          />
+          <>
+            <GiftReveal
+              gift={gift}
+              score={score}
+              maxScore={config.giftTiers ? 10000 : undefined}
+              levelLabel={gift.levelLabel}
+              tiers={giftTiersAscending(config)}
+            />
+            {config.game.type === 'sudoku' && (
+              <SudokuSolutionBoard
+                puzzle={config.game.puzzle}
+                solution={config.game.solution}
+              />
+            )}
+          </>
         ) : (
           <>
             <p className="day-label">Day {config.day}</p>

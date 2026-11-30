@@ -71,10 +71,10 @@ export function CrosswordGame({ config, onComplete }: Props) {
 
   function check() {
     if (filledCorrect) {
-      setMessage('Crossword complete!')
+      setMessage('Korsordet klart!')
       setTimeout(onComplete, 500)
     } else {
-      setMessage('Not quite finished — keep going')
+      setMessage('Inte klart än — fortsätt')
     }
   }
 
@@ -108,7 +108,7 @@ export function CrosswordGame({ config, onComplete }: Props) {
 
       <div className="crossword-clues">
         <div>
-          <h4>Across</h4>
+          <h4>Vågrätt</h4>
           <ul>
             {config.clues.across.map((clue) => (
               <li key={`a-${clue.number}`}>
@@ -119,7 +119,7 @@ export function CrosswordGame({ config, onComplete }: Props) {
         </div>
         {config.clues.down.length > 0 && (
           <div>
-            <h4>Down</h4>
+            <h4>Lodrätt</h4>
             <ul>
               {config.clues.down.map((clue) => (
                 <li key={`d-${clue.number}`}>
@@ -133,11 +133,13 @@ export function CrosswordGame({ config, onComplete }: Props) {
 
       <div className="btn-row">
         <button type="button" className="btn btn-primary" onClick={check}>
-          Check crossword
+          Kontrollera
         </button>
       </div>
-      <p className={`game-feedback ${message.includes('Not') ? 'game-feedback--error' : ''}`}>
-        {message || (active ? 'Type letters on your keyboard' : 'Tap a cell to start')}
+      <p
+        className={`game-feedback${message.startsWith('Inte') ? ' game-feedback--error' : ''}`}
+      >
+        {message || (active ? 'Skriv bokstäver på tangentbordet' : 'Tryck på en ruta för att börja')}
       </p>
     </div>
   )

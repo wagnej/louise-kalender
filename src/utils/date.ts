@@ -52,3 +52,29 @@ export function formatStockholmDate(): string {
     timeStyle: 'short',
   }).format(new Date())
 }
+
+function stockholmDayKey(ms: number): string {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: TIME_ZONE,
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  }).formatToParts(new Date(ms))
+  const get = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0)
+  return `${get('year')}-${get('month')}-${get('day')}`
+}
+
+/** Milliseconds until next midnight in Europe/Stockholm */
+export function msUntilStockholmMidnight(): number {
+  const now = Date.now()
+  const start = stockholmDayKey(now)
+  let lo = now
+  let hi = now + 26 * 60 * 60 * 1000
+  while (hi - lo > 500) {
+    const mid = Math.floor((lo + hi) / 2)
+    if (stockholmDayKey(mid) === start) lo = mid
+    else hi = mid
+  }
+  return Math.max(1000, hi - now)
+}

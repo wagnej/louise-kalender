@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { WordGuessGame as WordGuessConfig } from '../../types'
+import { isEnglishWord } from '../../data/englishWords'
+import type { GameResult, WordGuessGame as WordGuessConfig } from '../../types'
 
 type CellStatus = 'empty' | 'filled' | 'correct' | 'present' | 'absent'
 
 interface Props {
   config: WordGuessConfig
-  onComplete: () => void
+  onComplete: (result?: GameResult) => void
 }
 
 function scoreGuess(guess: string, answer: string): CellStatus[] {
@@ -34,8 +35,8 @@ function scoreGuess(guess: string, answer: string): CellStatus[] {
 }
 
 const ROWS_KEYS = [
-  ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-  ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+  ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'Å'],
+  ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Ö', 'Ä'],
   ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '⌫'],
 ]
 
@@ -68,7 +69,12 @@ export function WordGuessGame({ config, onComplete }: Props) {
   const submit = useCallback(() => {
     if (won || lost) return
     if (current.length !== len) {
-      setMessage(`Need ${len} letters`)
+      setMessage(`Behöver ${len} bokstäver`)
+      return
+    }
+
+    if (config.requireEnglishWord && !isEnglishWord(current)) {
+      setMessage('Finns inte i den engelska ordlistan')
       return
     }
 
@@ -82,16 +88,27 @@ export function WordGuessGame({ config, onComplete }: Props) {
 
     if (current === answer) {
       setWon(true)
-      setMessage('Wonderful!')
+      setMessage('Rätt!')
       setTimeout(onComplete, 700)
       return
     }
 
     if (nextGuesses.length >= maxAttempts) {
       setLost(true)
-      setMessage(`The word was ${answer}. Try again!`)
+      setMessage(`Ordet var ${answer}. Försök igen!`)
     }
-  }, [answer, current, guesses, len, lost, maxAttempts, onComplete, statuses, won])
+  }, [
+    answer,
+    config.requireEnglishWord,
+    current,
+    guesses,
+    len,
+    lost,
+    maxAttempts,
+    onComplete,
+    statuses,
+    won,
+  ])
 
   const onKey = useCallback(
     (key: string) => {
@@ -183,7 +200,7 @@ export function WordGuessGame({ config, onComplete }: Props) {
               setMessage('')
             }}
           >
-            Try again
+            Försök igen
           </button>
         </div>
       )}

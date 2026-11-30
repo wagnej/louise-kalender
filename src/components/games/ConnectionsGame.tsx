@@ -41,7 +41,7 @@ export function ConnectionsGame({ config, onComplete }: Props) {
 
   function submit() {
     if (selected.length !== 4) {
-      setMessage('Select exactly 4 items')
+      setMessage('Välj exakt 4 rutor')
       return
     }
 
@@ -54,13 +54,24 @@ export function ConnectionsGame({ config, onComplete }: Props) {
       setSolved(nextSolved)
       setBoard((b) => b.filter((item) => !selected.includes(item)))
       setSelected([])
-      setMessage(`Found: ${group.label}`)
+      setMessage(`Hittade: ${group.label}`)
       if (nextSolved.length === config.groups.length) {
         setTimeout(onComplete, 600)
       }
     } else {
       setMistakes((m) => m + 1)
-      setMessage('Not a group — try a different four')
+      // One-away hint makes it a bit harder without being cruel
+      const counts = new Map<string, number>()
+      for (const l of labels) {
+        if (!l) continue
+        counts.set(l, (counts.get(l) ?? 0) + 1)
+      }
+      const best = Math.max(...counts.values())
+      setMessage(
+        best === 3
+          ? 'Nästan! Tre rätt — byt ut en'
+          : 'Inte en grupp — prova fyra andra',
+      )
       setSelected([])
     }
   }
@@ -96,21 +107,21 @@ export function ConnectionsGame({ config, onComplete }: Props) {
           onClick={submit}
           disabled={selected.length !== 4}
         >
-          Submit group
+          Skicka grupp
         </button>
         <button
           type="button"
           className="btn btn-secondary"
           onClick={() => setSelected([])}
         >
-          Deselect
+          Avmarkera
         </button>
       </div>
 
       <p className="game-feedback">
         {message}
-        {mistakes > 0 && !message.includes('Found') && (
-          <span> · Mistakes: {mistakes}</span>
+        {mistakes > 0 && !message.startsWith('Hittade') && (
+          <span> · Fel: {mistakes}</span>
         )}
       </p>
     </div>

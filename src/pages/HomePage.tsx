@@ -18,11 +18,6 @@ export function HomePage() {
           A little winter village, made for you. Find today&apos;s cottage — warm
           light means it&apos;s ready to open.
         </p>
-        {calendarConfig.previewMode && (
-          <div className="preview-banner" role="status">
-            Preview mode — every cottage is open for testing
-          </div>
-        )}
       </header>
 
       {ready ? (
@@ -43,7 +38,7 @@ export function HomePage() {
       </div>
 
       <p className="footer-note">
-        Cottages unlock in Swedish time · {formatStockholmDate()}
+        Husen låses upp kl. 00:00 svensk tid · {formatStockholmDate()}
       </p>
     </div>
   )

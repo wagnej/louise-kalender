@@ -7,28 +7,36 @@ interface Props {
 }
 
 function normalise(s: string) {
-  return s.trim().toLowerCase().replace(/[!?.']/g, '')
+  return s
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[!?.'",«»“”']/g, '')
+    .replace(/\s+/g, ' ')
 }
 
 export function EmojiRiddleGame({ config, onComplete }: Props) {
   const [guess, setGuess] = useState('')
   const [message, setMessage] = useState('')
   const [showHint, setShowHint] = useState(false)
+  const [solved, setSolved] = useState(false)
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     const ok = config.answers.some((a) => normalise(a) === normalise(guess))
     if (ok) {
-      setMessage('Yes!')
+      setSolved(true)
+      setMessage('Rätt!')
       setTimeout(onComplete, 500)
     } else {
-      setMessage('Not quite — try again')
+      setMessage('Inte riktigt — försök igen')
     }
   }
 
   return (
     <div>
-      <div className="emoji-display" aria-label="Emoji clue">
+      <div className="emoji-display" aria-label="Emoji-ledtråd">
         {config.emojis}
       </div>
       <form onSubmit={handleSubmit}>
@@ -39,27 +47,31 @@ export function EmojiRiddleGame({ config, onComplete }: Props) {
             setGuess(e.target.value)
             setMessage('')
           }}
-          placeholder="Your answer…"
+          placeholder="Ditt svar…"
           autoComplete="off"
-          aria-label="Your answer"
+          aria-label="Ditt svar"
+          disabled={solved}
         />
         <div className="btn-row">
-          <button type="submit" className="btn btn-primary">
-            Guess
+          <button type="submit" className="btn btn-primary" disabled={solved}>
+            Gissa
           </button>
           {config.hint && (
             <button
               type="button"
               className="btn btn-secondary"
               onClick={() => setShowHint(true)}
+              disabled={solved}
             >
-              Hint
+              Tips
             </button>
           )}
         </div>
       </form>
       {showHint && config.hint && <p className="hint">{config.hint}</p>}
-      <p className={`game-feedback ${message && message !== 'Yes!' ? 'game-feedback--error' : ''}`}>
+      <p
+        className={`game-feedback${message.startsWith('Inte') ? ' game-feedback--error' : ''}`}
+      >
         {message}
       </p>
     </div>

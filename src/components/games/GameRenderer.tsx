@@ -4,6 +4,7 @@
  * then add a case here.
  */
 import type { GameConfig, GameResult } from '../../types'
+import { AnagramGame } from './AnagramGame'
 import { ConnectionsGame } from './ConnectionsGame'
 import { CrosswordGame } from './CrosswordGame'
 import { EmojiRiddleGame } from './EmojiRiddleGame'
@@ -13,6 +14,8 @@ import { PhotoGuessGame } from './PhotoGuessGame'
 import { PicturePuzzleGame } from './PicturePuzzleGame'
 import { QuizGame } from './QuizGame'
 import { SongClipGame } from './SongClipGame'
+import { SpotDifferencesGame } from './SpotDifferencesGame'
+import { SudokuGame } from './SudokuGame'
 import { WhenTakenGame } from './WhenTakenGame'
 import { WordGuessGame } from './WordGuessGame'
 
@@ -45,6 +48,12 @@ export function GameRenderer({ game, onComplete }: Props) {
       return <PicturePuzzleGame config={game} onComplete={onComplete} />
     case 'whenTaken':
       return <WhenTakenGame config={game} onComplete={onComplete} />
+    case 'sudoku':
+      return <SudokuGame config={game} onComplete={onComplete} />
+    case 'spotDifferences':
+      return <SpotDifferencesGame config={game} onComplete={onComplete} />
+    case 'anagram':
+      return <AnagramGame config={game} onComplete={onComplete} />
     default: {
       const _exhaustive: never = game
       return <p>Unknown game type: {JSON.stringify(_exhaustive)}</p>

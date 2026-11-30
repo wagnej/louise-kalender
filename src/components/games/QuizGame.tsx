@@ -21,7 +21,7 @@ export function QuizGame({ config, onComplete }: Props) {
 
   function check() {
     if (answers.some((a) => a === null)) {
-      setMessage('Please answer every question')
+      setMessage('Svara på alla frågor först')
       return
     }
     setChecked(true)
@@ -29,10 +29,10 @@ export function QuizGame({ config, onComplete }: Props) {
       (q, i) => answers[i] === q.correctIndex,
     )
     if (allCorrect) {
-      setMessage('Perfect!')
+      setMessage('Perfekt!')
       setTimeout(onComplete, 600)
     } else {
-      setMessage('Some answers need another look — try again')
+      setMessage('Några fel — försök igen')
     }
   }
 
@@ -63,7 +63,7 @@ export function QuizGame({ config, onComplete }: Props) {
                   type="button"
                   className={cls}
                   onClick={() => select(qi, oi)}
-                  disabled={checked && message === 'Perfect!'}
+                  disabled={checked && message === 'Perfekt!'}
                 >
                   {opt}
                 </button>
@@ -74,18 +74,20 @@ export function QuizGame({ config, onComplete }: Props) {
       ))}
 
       <div className="btn-row">
-        {!checked || message === 'Perfect!' ? (
+        {!checked || message === 'Perfekt!' ? (
           <button type="button" className="btn btn-primary" onClick={check}>
-            Check answers
+            Kontrollera
           </button>
         ) : (
           <button type="button" className="btn btn-secondary" onClick={reset}>
-            Try again
+            Försök igen
           </button>
         )}
       </div>
 
-      <p className={`game-feedback ${message && message !== 'Perfect!' ? 'game-feedback--error' : ''}`}>
+      <p
+        className={`game-feedback${message && message !== 'Perfekt!' ? ' game-feedback--error' : ''}`}
+      >
         {message}
       </p>
     </div>

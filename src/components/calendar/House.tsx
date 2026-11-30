@@ -213,10 +213,23 @@ function Windows({
   lit: boolean
   frame: string
 }) {
-  const glass = lit ? '#c9963a' : '#1a222c'
+  // Lit cottages glow warm gold; locked ones stay dark
+  const glass = lit ? '#d4a24a' : '#0d1218'
+  const glow = lit ? 'rgba(226, 182, 92, 0.55)' : 'transparent'
 
   const pane = (x: number, y: number, w: number, h: number) => (
     <g key={`${x}-${y}`}>
+      {lit && (
+        <rect
+          x={x - 1.5}
+          y={y - 1.5}
+          width={w + 3}
+          height={h + 3}
+          rx={1}
+          fill={glow}
+          opacity={0.45}
+        />
+      )}
       <rect x={x} y={y} width={w} height={h} fill={glass} />
       <rect
         x={x}
@@ -226,12 +239,12 @@ function Windows({
         fill="none"
         stroke={frame}
         strokeWidth="1.3"
-        strokeOpacity="0.55"
+        strokeOpacity={lit ? 0.55 : 0.35}
       />
       <path
         d={`M${x + w / 2} ${y + 1} V${y + h - 1} M${x + 1} ${y + h / 2} H${x + w - 1}`}
         stroke={frame}
-        strokeOpacity="0.28"
+        strokeOpacity={lit ? 0.28 : 0.18}
         strokeWidth="0.85"
       />
     </g>
@@ -256,6 +269,9 @@ function Windows({
     case 'round':
       return (
         <g>
+          {lit && (
+            <circle cx="60" cy="86" r="11" fill={glow} opacity={0.45} />
+          )}
           <circle cx="60" cy="86" r="9" fill={glass} />
           <circle
             cx="60"
@@ -264,12 +280,12 @@ function Windows({
             fill="none"
             stroke={frame}
             strokeWidth="1.3"
-            strokeOpacity="0.55"
+            strokeOpacity={lit ? 0.55 : 0.35}
           />
           <path
             d="M60 79 V93 M53 86 H67"
             stroke={frame}
-            strokeOpacity="0.28"
+            strokeOpacity={lit ? 0.28 : 0.18}
             strokeWidth="0.85"
           />
         </g>
@@ -289,6 +305,17 @@ function Windows({
       return (
         <g>
           {pane(38, 82, 10, 12)}
+          {lit && (
+            <rect
+              x="48.5"
+              y="76.5"
+              width="23"
+              height="19"
+              rx={1}
+              fill={glow}
+              opacity={0.45}
+            />
+          )}
           <rect x="50" y="78" width="20" height="16" fill={glass} />
           <rect
             x="50"
@@ -298,12 +325,12 @@ function Windows({
             fill="none"
             stroke={frame}
             strokeWidth="1.3"
-            strokeOpacity="0.55"
+            strokeOpacity={lit ? 0.55 : 0.35}
           />
           <path
             d="M60 79.5 V92.5 M51.5 86 H68.5"
             stroke={frame}
-            strokeOpacity="0.28"
+            strokeOpacity={lit ? 0.28 : 0.18}
             strokeWidth="0.85"
           />
           {pane(72, 82, 10, 12)}

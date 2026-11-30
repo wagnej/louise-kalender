@@ -10,7 +10,9 @@ function normalise(s: string) {
   return s
     .trim()
     .toLowerCase()
-    .replace(/[!?.'']/g, '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[!?.'",«»“”]/g, '')
     .replace(/\s+/g, ' ')
 }
 
@@ -18,15 +20,17 @@ export function MusicQuizGame({ config, onComplete }: Props) {
   const [guess, setGuess] = useState('')
   const [message, setMessage] = useState('')
   const [showHint, setShowHint] = useState(false)
+  const [solved, setSolved] = useState(false)
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     const ok = config.answers.some((a) => normalise(a) === normalise(guess))
     if (ok) {
-      setMessage('That\'s the one!')
+      setSolved(true)
+      setMessage('Rätt!')
       setTimeout(onComplete, 500)
     } else {
-      setMessage('Hmm, not that song — try again')
+      setMessage('Inte den låten — försök igen')
     }
   }
 
@@ -36,7 +40,7 @@ export function MusicQuizGame({ config, onComplete }: Props) {
       {config.audioUrl && (
         <p style={{ marginBottom: '1rem', fontSize: '0.85rem' }}>
           <a href={config.audioUrl} target="_blank" rel="noreferrer">
-            Optional listen link
+            Lyssna
           </a>
         </p>
       )}
@@ -48,26 +52,30 @@ export function MusicQuizGame({ config, onComplete }: Props) {
             setGuess(e.target.value)
             setMessage('')
           }}
-          placeholder="Song title…"
+          placeholder="Låttitel…"
           autoComplete="off"
+          disabled={solved}
         />
         <div className="btn-row">
-          <button type="submit" className="btn btn-primary">
-            Guess
+          <button type="submit" className="btn btn-primary" disabled={solved}>
+            Gissa
           </button>
           {config.hint && (
             <button
               type="button"
               className="btn btn-secondary"
               onClick={() => setShowHint(true)}
+              disabled={solved}
             >
-              Hint
+              Tips
             </button>
           )}
         </div>
       </form>
       {showHint && config.hint && <p className="hint">{config.hint}</p>}
-      <p className={`game-feedback ${message.includes('not') ? 'game-feedback--error' : ''}`}>
+      <p
+        className={`game-feedback${message.startsWith('Inte') ? ' game-feedback--error' : ''}`}
+      >
         {message}
       </p>
     </div>

@@ -1585,12 +1585,19 @@ a:focus-visible {
 }
 
 .lock-stage {
+  position: relative;
   width: min(440px, 100%);
-  perspective: 1400px;
+  /* Room for the letter to sit above the envelope */
+  min-height: clamp(280px, 58vw, 360px);
+}
+
+.lock-stage--open {
+  min-height: clamp(420px, 88vw, 520px);
 }
 
 .envelope {
   position: relative;
+  z-index: 1;
   width: 100%;
   aspect-ratio: 5 / 3.35;
   border: none;
@@ -1598,36 +1605,42 @@ a:focus-visible {
   background: transparent;
   border-radius: 3px;
   cursor: pointer;
-  transform-style: preserve-3d;
   outline: none;
-  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.65));
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.55);
+  perspective: 900px;
 }
 
 .envelope--open {
   cursor: default;
-  aspect-ratio: 5 / 4.55;
-  transition: aspect-ratio 0.6s ease;
+  pointer-events: none;
 }
 
-/* Main envelope face — bright cream kraft */
+.envelope--open .wax-seal {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.envelope--open .envelope__flap-wrap {
+  transform: rotateX(168deg);
+  z-index: 0;
+}
+
+/* Main envelope face — bright cream kraft (no SVG noise = less lag) */
 .envelope__body {
   position: absolute;
   inset: 0;
   z-index: 1;
   border-radius: 4px;
   background:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E"),
     radial-gradient(ellipse 90% 70% at 18% 12%, rgba(255, 252, 240, 0.7), transparent 52%),
     radial-gradient(ellipse 55% 45% at 88% 78%, rgba(70, 35, 5, 0.28), transparent 55%),
     linear-gradient(155deg, #fff6df 0%, #efd59a 38%, #c8923f 100%);
-  background-blend-mode: soft-light, normal, normal, normal;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.65),
     inset 0 -14px 28px rgba(50, 25, 5, 0.22),
     0 0 0 1.5px rgba(40, 20, 5, 0.55);
 }
 
-/* Side folds — much darker for fold contrast */
 .envelope__side {
   position: absolute;
   top: 0;
@@ -1639,23 +1652,18 @@ a:focus-visible {
 
 .envelope__side--left {
   left: 0;
-  background:
-    linear-gradient(112deg, #b88945 0%, #7a4e1c 42%, #3f250c 100%);
+  background: linear-gradient(112deg, #b88945 0%, #7a4e1c 42%, #3f250c 100%);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
   box-shadow: inset -10px 0 18px rgba(0, 0, 0, 0.35);
-  filter: contrast(1.08);
 }
 
 .envelope__side--right {
   right: 0;
-  background:
-    linear-gradient(248deg, #c49850 0%, #825318 40%, #3f250c 100%);
+  background: linear-gradient(248deg, #c49850 0%, #825318 40%, #3f250c 100%);
   clip-path: polygon(100% 0, 0 50%, 100% 100%);
   box-shadow: inset 10px 0 18px rgba(0, 0, 0, 0.35);
-  filter: contrast(1.08);
 }
 
-/* Bottom pocket — dark V that peeks under the flap tip */
 .envelope__bottom {
   position: absolute;
   left: 0;
@@ -1679,12 +1687,7 @@ a:focus-visible {
   transform-origin: top center;
   transform-style: preserve-3d;
   pointer-events: none;
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.envelope--open .envelope__flap-wrap {
-  transform: rotateX(172deg);
-  z-index: 1;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .envelope__flap {
@@ -1692,7 +1695,6 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.28));
 }
 
 .envelope__flap-face {
@@ -1703,10 +1705,7 @@ a:focus-visible {
 }
 
 .envelope__flap-face--front {
-  background:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #e8d09a 0%, #d4b06a 45%, #c09448 78%, #a87830 100%);
-  background-blend-mode: multiply, normal;
+  background: linear-gradient(180deg, #e8d09a 0%, #d4b06a 45%, #c09448 78%, #a87830 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
@@ -1715,7 +1714,6 @@ a:focus-visible {
   transform: rotateY(180deg);
 }
 
-/* Wax seal */
 .wax-seal {
   position: absolute;
   left: 50%;
@@ -1725,23 +1723,24 @@ a:focus-visible {
   transform: translate(-50%, -50%);
   pointer-events: none;
   user-select: none;
+  transition: opacity 0.25s ease;
 }
 
 .wax-seal img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
-/* Letter paper */
+/* Letter sits ABOVE the envelope as a sibling — always the top layer when open */
 .letter-sheet {
   position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 8%;
-  bottom: 8%;
-  z-index: 4;
+  left: 6%;
+  right: 6%;
+  top: 4%;
+  z-index: 0;
+  min-height: 72%;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 28%),
     repeating-linear-gradient(
@@ -1753,7 +1752,7 @@ a:focus-visible {
   border-radius: 2px;
   border: 1px solid rgba(55, 30, 8, 0.18);
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.38),
+    0 18px 36px rgba(0, 0, 0, 0.42),
     inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   padding: 1.35rem 1.15rem 1.1rem;
   display: flex;
@@ -1762,23 +1761,12 @@ a:focus-visible {
   text-align: center;
   color: var(--paper-ink);
   overflow: auto;
-  /* Promote to own layer so open animation stays smooth */
-  will-change: transform, opacity;
-  transform: translateZ(0);
+  pointer-events: none;
 }
 
-/* Jump above flap/seal immediately when the envelope is opened */
 .letter-sheet--front {
-  z-index: 12;
-}
-
-.envelope--open .wax-seal {
-  z-index: 0;
-  pointer-events: none;
-}
-
-.envelope:not(.envelope--open) .letter-sheet {
-  pointer-events: none;
+  z-index: 30;
+  pointer-events: auto;
 }
 
 .letter-cursive {

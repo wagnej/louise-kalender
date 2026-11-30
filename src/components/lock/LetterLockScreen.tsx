@@ -48,33 +48,23 @@ export function LetterLockScreen({ onUnlocked }: Props) {
           className="lock-screen"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04, filter: 'blur(8px)' }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.45 }}
         >
-          <div className="lock-stage">
-            <motion.div
-              className={`envelope ${opened ? 'envelope--open' : ''}`}
-              role={opened ? undefined : 'button'}
-              tabIndex={opened ? undefined : 0}
+          <div className={`lock-stage${opened ? ' lock-stage--open' : ''}`}>
+            <button
+              type="button"
+              className={`envelope${opened ? ' envelope--open' : ''}`}
               aria-label={opened ? undefined : 'Öppna brevet'}
+              tabIndex={opened ? -1 : 0}
               onClick={openLetter}
-              onKeyDown={(e) => {
-                if (!opened && (e.key === 'Enter' || e.key === ' ')) {
-                  e.preventDefault()
-                  openLetter()
-                }
-              }}
-              initial={{ y: 28, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              disabled={opened}
             >
-              {/* Paper body + classic envelope folds */}
               <div className="envelope__body" aria-hidden="true" />
               <div className="envelope__side envelope__side--left" aria-hidden="true" />
               <div className="envelope__side envelope__side--right" aria-hidden="true" />
               <div className="envelope__bottom" aria-hidden="true" />
 
-              {/* Top flap opens upward */}
               <div className="envelope__flap-wrap" aria-hidden="true">
                 <div className="envelope__flap">
                   <div className="envelope__flap-face envelope__flap-face--front" />
@@ -82,65 +72,59 @@ export function LetterLockScreen({ onUnlocked }: Props) {
                 </div>
               </div>
 
-              {/* Wax seal — hides when open */}
               <div className="wax-seal" aria-hidden="true">
-                <motion.img
+                <img
                   src={`${import.meta.env.BASE_URL}assets/wax-seal.png`}
                   alt=""
-                  animate={{ opacity: opened ? 0 : 1, scale: opened ? 0.6 : 1 }}
-                  transition={{ duration: 0.45 }}
                 />
               </div>
+            </button>
 
-              {/* Letter sheet slides up as flap opens — frontmost when open */}
-              <motion.div
-                className={`letter-sheet${opened ? ' letter-sheet--front' : ''}`}
-                initial={false}
-                animate={
-                  opened
-                    ? { y: 0, opacity: 1 }
-                    : { y: 72, opacity: 0 }
-                }
-                transition={{
-                  duration: 0.7,
-                  delay: opened ? 0.05 : 0,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <p className="letter-cursive">
-                  Skriv in lösenordet för att komma till kalendern.
-                </p>
+            {/* Letter is a sibling (not inside 3D envelope) so it can sit on top */}
+            <motion.div
+              className={`letter-sheet${opened ? ' letter-sheet--front' : ''}`}
+              initial={false}
+              animate={
+                opened
+                  ? { y: 0, opacity: 1, scale: 1 }
+                  : { y: 36, opacity: 0, scale: 0.98 }
+              }
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              aria-hidden={!opened}
+            >
+              <p className="letter-cursive">
+                Skriv in lösenordet för att komma till kalendern.
+              </p>
 
-                <form className="letter-form" onSubmit={handleSubmit}>
-                  <label className="visually-hidden" htmlFor="advent-password">
-                    Lösenord
-                  </label>
-                  <input
-                    id="advent-password"
-                    className="letter-input"
-                    type="password"
-                    autoComplete="off"
-                    value={password}
-                    onChange={(e) => {
-                      setPassword(e.target.value)
-                      setError('')
-                    }}
-                    placeholder="Lösenord"
-                    autoFocus={opened}
-                  />
-                  <button type="submit" className="letter-submit">
-                    Öppna kalendern
-                  </button>
-                  {error && <p className="letter-error">{error}</p>}
-                </form>
+              <form className="letter-form" onSubmit={handleSubmit}>
+                <label className="visually-hidden" htmlFor="advent-password">
+                  Lösenord
+                </label>
+                <input
+                  id="advent-password"
+                  className="letter-input"
+                  type="password"
+                  autoComplete="off"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value)
+                    setError('')
+                  }}
+                  placeholder="Lösenord"
+                  autoFocus={opened}
+                  tabIndex={opened ? 0 : -1}
+                />
+                <button type="submit" className="letter-submit" tabIndex={opened ? 0 : -1}>
+                  Öppna kalendern
+                </button>
+                {error && <p className="letter-error">{error}</p>}
+              </form>
 
-                <p className="letter-signoff">
-                  Med värme,
-                  <br />
-                  {calendarConfig.senderName}
-                </p>
-              </motion.div>
+              <p className="letter-signoff">
+                Med värme,
+                <br />
+                {calendarConfig.senderName}
+              </p>
             </motion.div>
           </div>
         </motion.div>

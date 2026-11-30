@@ -39,22 +39,18 @@ export const calendarConfig: CalendarConfig = {
     {
       day: 1,
       doorTheme: 'snowflake',
-      teaser: 'A little word',
+      teaser: 'Memory',
       game: {
-        type: 'wordGuess',
-        title: 'Guess the Word',
-        instructions:
-          'Guess the 5-letter English word. Only real dictionary words count. Green = correct spot, yellow = wrong spot, grey = not in the word.',
-        word: 'NORTH',
-        maxAttempts: 6,
-        requireEnglishWord: true,
+        type: 'memory',
+        title: 'Julmemory',
+        instructions: 'Hitta alla par. Första luckan — kör hårt!',
+        cards: ['🎅', '🎄', '🦌', '⭐', '🍪', '🕯️', '🎁', '❄️'],
       },
       gift: {
-        title: 'The North Wind',
+        title: 'Threshing Day',
         message:
-          'Din första gåva är en bok: The North Wind av Alexandria Warwick.\n\nA mortal woman. An ageless god. Wren of Edgewood is chosen as a sacrifice to the North Wind — a cold, immortal force of winter. Instead of death, she finds herself bound to him in a dangerous bargain. Between icy magic, old gods and a love that could save the world or destroy it, Wren must decide how much of herself she is willing to give to the storm.',
-        image: '/gifts/north-wind.jpg',
-        physicalGift: 'The North Wind — Alexandria Warwick (väntar på dig).',
+          'Första luckan klar! Dagens present: Rebecca Yarros — Threshing Day.',
+        physicalGift: 'Rebecca Yarros — Threshing Day.',
       },
     },
 
@@ -487,18 +483,22 @@ export const calendarConfig: CalendarConfig = {
     {
       day: 12,
       doorTheme: 'deer',
-      teaser: 'Memory',
+      teaser: 'A little word',
       game: {
-        type: 'memory',
-        title: 'Julmemory',
-        instructions: 'Hitta alla par. Halvvägs genom kalendern — kör hårt!',
-        cards: ['🎅', '🎄', '🦌', '⭐', '🍪', '🕯️', '🎁', '❄️'],
+        type: 'wordGuess',
+        title: 'Guess the Word',
+        instructions:
+          'Guess the 5-letter English word. Only real dictionary words count. Green = correct spot, yellow = wrong spot, grey = not in the word.',
+        word: 'NORTH',
+        maxAttempts: 6,
+        requireEnglishWord: true,
       },
       gift: {
-        title: 'Threshing Day',
+        title: 'The North Wind',
         message:
-          'Tolv luckor avklarade! Dagens present: Rebecca Yarros — Threshing Day.',
-        physicalGift: 'Rebecca Yarros — Threshing Day.',
+          'Halvvägs! Din gåva är en bok: The North Wind av Alexandria Warwick.\n\nA mortal woman. An ageless god. Wren of Edgewood is chosen as a sacrifice to the North Wind — a cold, immortal force of winter. Instead of death, she finds herself bound to him in a dangerous bargain. Between icy magic, old gods and a love that could save the world or destroy it, Wren must decide how much of herself she is willing to give to the storm.',
+        image: '/gifts/north-wind.jpg',
+        physicalGift: 'The North Wind — Alexandria Warwick (väntar på dig).',
       },
     },
     {

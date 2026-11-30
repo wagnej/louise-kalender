@@ -4,6 +4,7 @@
  */
 
 import { calendarConfig } from '../config/calendar'
+import { isDevPreview } from './devPreview'
 
 const TIME_ZONE = 'Europe/Stockholm'
 
@@ -30,7 +31,7 @@ export function getStockholmToday(): { year: number; month: number; day: number 
  * - Before December (or wrong year), days stay locked
  */
 export function isDayUnlockedByDate(adventDay: number): boolean {
-  if (calendarConfig.previewMode) return true
+  if (calendarConfig.previewMode || isDevPreview()) return true
 
   const today = getStockholmToday()
   const { year } = calendarConfig

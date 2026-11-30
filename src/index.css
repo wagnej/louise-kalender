@@ -1920,6 +1920,88 @@ a:focus-visible {
   cursor: default;
 }
 
+.dev-unlock {
+  position: fixed;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: min(92vw, 280px);
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(11, 28, 36, 0.72);
+  border: 1px solid rgba(226, 182, 92, 0.28);
+  backdrop-filter: blur(8px);
+  color: var(--candle-soft);
+  font-size: 0.72rem;
+}
+
+.dev-unlock--form {
+  border-radius: 12px;
+}
+
+.dev-unlock__trigger {
+  position: fixed;
+  left: 0.4rem;
+  bottom: 0.35rem;
+  z-index: 40;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(238, 245, 248, 0.22);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dev-unlock__trigger:hover {
+  color: rgba(226, 182, 92, 0.55);
+}
+
+.dev-unlock__label {
+  padding-inline: 0.15rem;
+}
+
+.dev-unlock__btn {
+  border: 1px solid rgba(226, 182, 92, 0.35);
+  background: rgba(226, 182, 92, 0.12);
+  color: var(--candle-soft);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.dev-unlock__btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  font-size: 0.9rem;
+  padding-inline: 0.35rem;
+}
+
+.dev-unlock__input {
+  width: 7.5rem;
+  border: 1px solid rgba(226, 182, 92, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--snow);
+  border-radius: 8px;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.75rem;
+}
+
+.dev-unlock__error {
+  width: 100%;
+  color: #f0a0a0;
+  font-size: 0.68rem;
+  padding-inline: 0.2rem;
+}
+
 .music-toggle {
   position: fixed;
   top: 1rem;

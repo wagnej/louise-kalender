@@ -7,6 +7,7 @@ import { getDayConfig } from '../config/calendar'
 import { useProgress } from '../hooks/useProgress'
 import type { GameResult } from '../types'
 import { isDayUnlockedByDate } from '../utils/date'
+import { isDevPreview } from '../utils/devPreview'
 import { giftTiersAscending, resolveGift } from '../utils/gifts'
 
 export function DayPage() {
@@ -90,6 +91,21 @@ export function DayPage() {
             <p className="day-label">Day {config.day}</p>
             <h1>{config.game.title}</h1>
             <p className="instructions">{config.game.instructions}</p>
+            {isDevPreview() && (
+              <p className="preview-banner" role="status" style={{ marginBottom: '1rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() =>
+                    handleComplete(
+                      config.giftTiers ? { score: 10000 } : undefined,
+                    )
+                  }
+                >
+                  Visa present (dev)
+                </button>
+              </p>
+            )}
             <GameRenderer game={config.game} onComplete={handleComplete} />
           </>
         )}
